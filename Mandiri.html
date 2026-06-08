@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Siswa - Mandiri</title>
+    <style>
+      :root {
+        --primary-color: #4a90e2;
+        --secondary-color: #6c757d;
+        --bg-color: #f4f7f6;
+        --card-bg: #ffffff;
+        --text-color: #333;
+        --border-radius: 8px;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --code-bg: #282c34;
+        --code-text: #abb2bf;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .container {
+        max-width: 900px;
+        width: 100%;
+      }
+
+      h1 {
+        text-align: center;
+        color: var(--primary-color);
+        margin-bottom: 30px;
+      }
+
+      .section {
+        background-color: var(--card-bg);
+        padding: 20px;
+        margin-bottom: 25px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+      }
+
+      h2 {
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: 10px;
+        margin-top: 0;
+        font-size: 1.2rem;
+        color: #555;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        margin-bottom: 15px;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+      }
+
+      th {
+        background-color: #f9f9f9;
+        font-weight: 600;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 8px;
+        background-color: var(--primary-color);
+        color: white;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        margin-bottom: 10px;
+      }
+
+      /* Style untuk Tombol Toggle */
+      .btn-toggle {
+        background-color: var(--secondary-color);
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: background-color 0.3s;
+        display: block;
+        margin-top: 10px;
+      }
+
+      .btn-toggle:hover {
+        background-color: #5a6268;
+      }
+
+      /* Style untuk Code Block */
+      .code-container {
+        display: none; /* Hidden by default */
+        margin-top: 15px;
+        background-color: var(--code-bg);
+        color: var(--code-text);
+        padding: 15px;
+        border-radius: var(--border-radius);
+        overflow-x: auto;
+        font-family: "Consolas", "Monaco", "Courier New", monospace;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        border-left: 4px solid var(--primary-color);
+      }
+
+      pre {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Daftar Siswa</h1>
+
+      <!-- Tampilan menggunakan Loop For -->
+      <div class="section">
+        <span class="badge">Metode: Loop For</span>
+        <h2>Data Siswa</h2>
+        <table id="table-for">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>NIS</th>
+              <th>Nama</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button class="btn-toggle" onclick="toggleCode('code-for')">
+          Lihat Kode JS
+        </button>
+        <div id="code-for" class="code-container">
+          <pre><code id="content-for"></code></pre>
+        </div>
+      </div>
+
+      <!-- Tampilan menggunakan forEach -->
+      <div class="section">
+        <span class="badge">Metode: forEach</span>
+        <h2>Data Siswa</h2>
+        <table id="table-foreach">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>NIS</th>
+              <th>Nama</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button class="btn-toggle" onclick="toggleCode('code-foreach')">
+          Lihat Kode JS
+        </button>
+        <div id="code-foreach" class="code-container">
+          <pre><code id="content-foreach"></code></pre>
+        </div>
+      </div>
+
+      <!-- Tampilan menggunakan DOM Loop (for...of) -->
+      <div class="section">
+        <span class="badge">Metode: DOM Loop (for...of)</span>
+        <h2>Data Siswa</h2>
+        <table id="table-dom">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>NIS</th>
+              <th>Nama</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button class="btn-toggle" onclick="toggleCode('code-dom')">
+          Lihat Kode JS
+        </button>
+        <div id="code-dom" class="code-container">
+          <pre><code id="content-dom"></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Data Array of Object
+      const siswa = [
+        { nis: "1001", nama: "Andi" },
+        { nis: "1002", nama: "Budi" },
+        { nis: "1003", nama: "Citra" },
+        { nis: "1004", nama: "Dewi" },
+      ];
+
+      // Fungsi untuk Toggle Tampilan Kode
+      function toggleCode(id) {
+        const container = document.getElementById(id);
+        const btn = container.previousElementSibling;
+        if (container.style.display === "block") {
+          container.style.display = "none";
+          btn.textContent = "Lihat Kode JS";
+        } else {
+          container.style.display = "block";
+          btn.textContent = "Sembunyikan Kode";
+        }
+      }
+
+      // 1. Fungsi Menggunakan Loop For
+      function renderWithFor() {
+        const tbodyFor = document.querySelector("#table-for tbody");
+        tbodyFor.innerHTML = ""; // Bersihkan dulu
+        for (let i = 0; i < siswa.length; i++) {
+          let row = `<tr>
+              <td>${i + 1}</td>
+              <td>${siswa[i].nis}</td>
+              <td>${siswa[i].nama}</td>
+          </tr>`;
+          tbodyFor.innerHTML += row;
+        }
+      }
+
+      // 2. Fungsi Menggunakan forEach
+      function renderWithForEach() {
+        const tbodyForEach = document.querySelector("#table-foreach tbody");
+        tbodyForEach.innerHTML = ""; // Bersihkan dulu
+        siswa.forEach((item, index) => {
+          let row = document.createElement("tr");
+          row.innerHTML = `
+              <td>${index + 1}</td>
+              <td>${item.nis}</td>
+              <td>${item.nama}</td>
+          `;
+          tbodyForEach.appendChild(row);
+        });
+      }
+
+      // 3. Fungsi Menggunakan DOM Loop (for...of)
+      function renderWithDomLoop() {
+        const tbodyDom = document.querySelector("#table-dom tbody");
+        tbodyDom.innerHTML = ""; // Bersihkan dulu
+        let counter = 1;
+        for (const s of siswa) {
+          let row = tbodyDom.insertRow();
+          let cellNo = row.insertCell(0);
+          let cellNis = row.insertCell(1);
+          let cellNama = row.insertCell(2);
+
+          cellNo.textContent = counter++;
+          cellNis.textContent = s.nis;
+          cellNama.textContent = s.nama;
+        }
+      }
+
+      // Fungsi untuk menampilkan source code ke dalam HTML agar sinkron
+      function displaySourceCode() {
+        document.getElementById("content-for").textContent =
+          renderWithFor.toString();
+        document.getElementById("content-foreach").textContent =
+          renderWithForEach.toString();
+        document.getElementById("content-dom").textContent =
+          renderWithDomLoop.toString();
+      }
+
+      // Jalankan semua fungsi saat halaman dimuat
+      window.onload = () => {
+        renderWithFor();
+        renderWithForEach();
+        renderWithDomLoop();
+        displaySourceCode();
+      };
+    </script>
+  </body>
+</html>
